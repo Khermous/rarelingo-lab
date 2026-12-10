@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contributions - RareLingo Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101d35;font-family:Arial,sans-serif;color:#17243b;padding:20px}
+header{text-align:center;color:white;padding:20px}
+.logo{font-size:25px;font-weight:bold;color:#51dfbf}
+header p{color:#bdcce0;font-size:14px}
+.container{max-width:600px;margin:20px auto;background:white;padding:25px;border-radius:18px}
+h1{font-size:25px;text-align:center}
+.intro{text-align:center;color:#65748a;font-size:14px;line-height:1.5}
+label{display:block;font-weight:bold;font-size:14px;margin:19px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5deea;border-radius:9px;font-size:15px;background:white}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:15px;background:#45d5b4;border:0;border-radius:10px;font-weight:bold;font-size:16px;margin-top:20px;cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#59677c;margin-top:18px}
+.consent input{width:auto;margin-top:2px}
+#message{margin-top:16px;text-align:center;font-size:14px;line-height:1.5}
+.back{display:block;text-align:center;color:#b9cce0;text-decoration:none;margin:25px}
+.note{font-size:12px;color:#748197;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RareLingo Lab</div>
+<p>Contribute · Preserve · Share</p>
+</header>
+
+<div class="container">
+<h1>Contribute to a language</h1>
+<p class="intro">Help enrich our linguistic resources. Every proposal will be reviewed before validation.</p>
+
+<form id="form">
+<label for="type">Type of contribution</label>
+<select id="type" required>
+<option value="">Choose a category</option>
+<option>Word and definition</option>
+<option>Translation</option>
+<option>Example sentence</option>
+<option>Expression or proverb</option>
+<option>Correction</option>
+</select>
+
+<label for="language">Language</label>
+<select id="language" required>
+<option value="Taqbaylit">Taqbaylit (Kabyle)</option>
+</select>
+
+<label for="word">Word or expression in the original language</label>
+<textarea id="word" required placeholder="Enter your word or expression"></textarea>
+
+<label for="translation">French translation or definition</label>
+<textarea id="translation" required placeholder="Enter a translation or definition"></textarea>
+
+<label for="example">Example sentence (optional)</label>
+<textarea id="example" placeholder="Enter an example sentence"></textarea>
+
+<label for="note">Additional notes (optional)</label>
+<textarea id="note" placeholder="Regional variant, source, context..."></textarea>
+
+<div class="consent">
+<input type="checkbox" id="consent" required>
+<label for="consent" style="margin:0;font-weight:normal">I agree to submit this contribution for linguistic review and understand that it will not be treated as validated until approved.</label>
+</div>
+
+<button type="submit">Submit contribution</button>
+</form>
+
+<div id="message"></div>
+<p class="note">Prototype: this form currently does not send or permanently save data. A secure database and member account system will be added next.</p>
+</div>
+
+<a class="back" href="index.html">← Back to home</a>
+
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Thank you! Your form has been tested successfully. Permanent submission will be enabled when the database is connected.";
+document.getElementById("message").style.color="#16845b";
+});
+</script>
+</body>
+</html>
