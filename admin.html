@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration - RareLingo Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+.container{max-width:850px;margin:35px auto}
+header{background:#172b4d;color:white;padding:25px;border-radius:14px;margin-bottom:22px}
+header h1{margin:0 0 8px}
+.panel,.item{background:white;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #0000000c}
+input,textarea,button{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #ccd3df;font-size:16px}
+button{border:0;background:#2457a7;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+button.reject{background:#a83232}
+button.secondary{background:#536477}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+.meta{color:#68758a;font-size:13px}
+.message{padding:12px;border-radius:7px;margin:12px 0;background:#edf2f8}
+.hidden{display:none}
+h2{margin-top:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:12px;border-radius:7px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>RareLingo Lab</h1>
+<p>Administration linguistique — Taqbaylit</p>
+</header>
+
+<section id="login" class="panel">
+<h2>Connexion administrateur</h2>
+<p>Entre ton secret administrateur pour accéder aux contributions.</p>
+<input id="secret" type="password" placeholder="ADMIN_SECRET" autocomplete="current-password">
+<button id="loginBtn" onclick="login()">Se connecter</button>
+<div id="loginMessage" class="message hidden"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<h2>Contributions</h2>
+<p id="welcome" class="meta">Administrateur</p>
+<button onclick="loadContributions()">Actualiser la liste</button>
+<button class="secondary" onclick="logout()">Se déconnecter</button>
+<div id="status" class="message">Chargement...</div>
+</div>
+<div id="contributions"></div>
+</section>
+</div>
+
+<script>
+const API = "https://rarelingo-lab-api.hafidkhermous.workers.dev";
+let adminToken = null;
+
+function showMessage(id, message) {
+  const box = document.getElementById(id);
+  box.textContent = message;
+  box.classList.remove("hidden");
+}
+
+async function login() {
+  const secret = document.getElementById("secret").value;
+  const button = document.getElementById("loginBtn");
+
+  if (!secret.trim()) {
+    showMessage("loginMessage", "Entre ton secret administrateur.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Connexion...";
+
+  try {
+    const response = await fetch(API + "/admin/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({secret})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.token) {
+      throw new Error(data.error || "Connexion refusée.");
+    }
+
+    adminToken = data.token;
+    document.getElementById("secret").value = "";
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("welcome").textContent =
+      "Connecté : " + (data.user?.display_name || "Administrateur");
+
+    await loadContributions();
+  } catch (error) {
+    showMessage("loginMessage", error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Se connecter";
+  }
+}
+
+async function loadContributions() {
+  const status = document.getElementById("status");
+  const container = document.getElementById("contributions");
+
+  status.textContent = "Chargement des contributions...";
+  container.replaceChildren();
+
+  try {
+    const response = await fetch(API + "/admin/contributions?status=pending_review", {
+      headers: {"Authorization": "Bearer " + adminToken}
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Impossible de charger les contributions.");
+    }
+
+    const items = data.contributions || [];
+    status.textContent = items.length
+      ? items.length + " contribution(s) en attente de validation."
+      : "Aucune contribution en attente.";
+
+    items.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "item";
+
+      const title = document.createElement("h3");
+      title.textContent = "Contribution #" + item.id;
+
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = "Type : " + item.contribution_type +
+        " | Statut : " + item.status;
+
+      card.append(title, meta);
+
+      function addField(label, value) {
+        if (!value) return;
+        const heading = document.createElement("strong");
+        heading.textContent = label;
+        const content = document.createElement("pre");
+        content.textContent = value;
+        card.append(heading, content);
+      }
+
+      addField("Texte kabyle", item.source_text);
+      addField("Traduction", item.target_text);
+      addField("Exemple", item.example);
+      addField("Notes", item.notes);
+      addField("Variante", item.variant);
+
+      const comments = document.createElement("textarea");
+      comments.placeholder = "Commentaire de validation (facultatif)";
+      comments.maxLength = 2000;
+      card.append(comments);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const approve = document.createElement("button");
+      approve.textContent = "Valider";
+      approve.onclick = () =>
+        review(item.id, "validated", comments.value, approve, reject);
+
+      const reject = document.createElement("button");
+      reject.textContent = "Rejeter";
+      reject.className = "reject";
+      reject.onclick = () =>
+        review(item.id, "rejected", comments.value, approve, reject);
+
+      actions.append(approve, reject);
+      card.append(actions);
+      container.append(card);
+    });
+
+  } catch (error) {
+    status.textContent = error.message;
+    if (error.message.toLowerCase().includes("token") ||
+        error.message.toLowerCase().includes("unauthorized")) {
+      logout();
+    }
+  }
+}
+
+async function review(id, decision, comments, approve, reject) {
+  const label = decision === "validated" ? "valider" : "rejeter";
+
+  if (!confirm("Confirmer : " + label + " la contribution #" + id + " ?")) {
+    return;
+  }
+
+  approve.disabled = true;
+  reject.disabled = true;
+
+  try {
+    const response = await fetch(API + "/admin/review", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminToken
+      },
+      body: JSON.stringify({
+        contribution_id: id,
+        decision,
+        comments: comments.trim()
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "La décision n'a pas été enregistrée.");
+    }
+
+    alert("Décision enregistrée.");
+    await loadContributions();
+
+  } catch (error) {
+    alert(error.message);
+    approve.disabled = false;
+    reject.disabled = false;
+  }
+}
+
+function logout() {
+  adminToken = null;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("contributions").replaceChildren();
+  document.getElementById("secret").value = "";
+}
+</script>
+</body>
+</html>
