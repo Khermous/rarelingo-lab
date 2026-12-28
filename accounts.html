@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comptes membres – RareLingo Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #071827;
+      color: #eef7fa;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 1px solid #244052;
+    }
+    header a {
+      color: #52d6c5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      width: min(440px, 92%);
+      margin: 40px auto;
+    }
+    h1 { text-align: center; font-size: 27px; }
+    .intro {
+      text-align: center;
+      color: #b8cbd5;
+      line-height: 1.6;
+    }
+    .panel {
+      background: #102638;
+      padding: 25px;
+      border: 1px solid #29475a;
+      border-radius: 14px;
+      margin-top: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #3b6577;
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      font-weight: bold;
+    }
+    .tabs button.active {
+      background: #087f79;
+      border-color: #087f79;
+    }
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #d7e7ed;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #456276;
+      background: #071827;
+      color: white;
+      font-size: 16px;
+    }
+    .submit {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: 0;
+      border-radius: 8px;
+      background: #087f79;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      opacity: .6;
+      cursor: not-allowed;
+    }
+    .notice {
+      margin-top: 20px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #263c4b;
+      color: #c9dce5;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #91aab8;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">RareLingo Lab</a>
+</header>
+
+<main>
+  <h1>Espace membres</h1>
+  <p class="intro">
+    Rejoignez notre communauté pour apprendre,
+    contribuer et participer à la préservation
+    des langues à faibles ressources.
+  </p>
+
+  <section class="panel">
+    <div class="tabs">
+      <button class="active" id="loginTab" type="button"
+        onclick="showForm('login')">Connexion</button>
+      <button id="registerTab" type="button"
+        onclick="showForm('register')">Inscription</button>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginEmail">Adresse e-mail</label>
+      <input id="loginEmail" type="email"
+        placeholder="votre@email.com" autocomplete="email">
+
+      <label for="loginPassword">Mot de passe</label>
+      <input id="loginPassword" type="password"
+        placeholder="Votre mot de passe"
+        autocomplete="current-password">
+
+      <button class="submit" type="button" disabled>
+        Connexion bientôt disponible
+      </button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label for="displayName">Nom affiché</label>
+      <input id="displayName" type="text"
+        placeholder="Votre nom" autocomplete="name">
+
+      <label for="registerEmail">Adresse e-mail</label>
+      <input id="registerEmail" type="email"
+        placeholder="votre@email.com" autocomplete="email">
+
+      <label for="registerPassword">Mot de passe</label>
+      <input id="registerPassword" type="password"
+        placeholder="Choisissez un mot de passe"
+        autocomplete="new-password">
+
+      <label for="confirmPassword">Confirmer le mot de passe</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Répétez le mot de passe"
+        autocomplete="new-password">
+
+      <button class="submit" type="button" disabled>
+        Inscription bientôt disponible
+      </button>
+    </form>
+
+    <div class="notice">
+      <strong>Information :</strong>
+      L'espace membres est en préparation.
+      La connexion et la création de comptes seront
+      activées après la mise en place du service
+      d'authentification sécurisé.
+    </div>
+  </section>
+</main>
+
+<footer>
+  RareLingo Lab – Apprendre, contribuer, préserver.
+  <br>Notre première langue : Taqbaylit (Kabyle).
+</footer>
+
+<script>
+  function showForm(type) {
+    const login = type === 'login';
+
+    document.getElementById('loginForm').classList.toggle('hidden', !login);
+    document.getElementById('registerForm').classList.toggle('hidden', login);
+
+    document.getElementById('loginTab').classList.toggle('active', login);
+    document.getElementById('registerTab').classList.toggle('active', !login);
+  }
+</script>
+
+</body>
+</html>
