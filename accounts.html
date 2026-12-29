@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -87,7 +88,7 @@ display_name:document.getElementById("displayName").value,
 email:document.getElementById("registerEmail").value,
 password
 });
-if(result.token) sessionStorage.setItem("rarelingo_token",result.token);
+if(result.token) localStorage.setItem("rarelingo_token",result.token);
 message.textContent="Compte créé avec succès.";
 }catch(err){message.textContent=err.message;}
 });
@@ -101,7 +102,7 @@ const result=await request("/auth/login",{
 email:document.getElementById("loginEmail").value,
 password:document.getElementById("loginPassword").value
 });
-if(result.token) sessionStorage.setItem("rarelingo_token",result.token);
+if(result.token) localStorage.setItem("rarelingo_token",result.token);
 message.textContent="Connexion réussie.";
 }catch(err){message.textContent=err.message;}
 });
