@@ -1,196 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comptes membres – RareLingo Lab</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #071827;
-      color: #eef7fa;
-      min-height: 100vh;
-    }
-    header {
-      padding: 22px;
-      text-align: center;
-      border-bottom: 1px solid #244052;
-    }
-    header a {
-      color: #52d6c5;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    main {
-      width: min(440px, 92%);
-      margin: 40px auto;
-    }
-    h1 { text-align: center; font-size: 27px; }
-    .intro {
-      text-align: center;
-      color: #b8cbd5;
-      line-height: 1.6;
-    }
-    .panel {
-      background: #102638;
-      padding: 25px;
-      border: 1px solid #29475a;
-      border-radius: 14px;
-      margin-top: 24px;
-    }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .tabs button {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid #3b6577;
-      border-radius: 8px;
-      background: transparent;
-      color: white;
-      font-weight: bold;
-    }
-    .tabs button.active {
-      background: #087f79;
-      border-color: #087f79;
-    }
-    label {
-      display: block;
-      margin: 15px 0 7px;
-      color: #d7e7ed;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 8px;
-      border: 1px solid #456276;
-      background: #071827;
-      color: white;
-      font-size: 16px;
-    }
-    .submit {
-      width: 100%;
-      margin-top: 22px;
-      padding: 13px;
-      border: 0;
-      border-radius: 8px;
-      background: #087f79;
-      color: white;
-      font-weight: bold;
-      font-size: 16px;
-      opacity: .6;
-      cursor: not-allowed;
-    }
-    .notice {
-      margin-top: 20px;
-      padding: 13px;
-      border-radius: 8px;
-      background: #263c4b;
-      color: #c9dce5;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .hidden { display: none; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #91aab8;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RareLingo Lab - Espace membres</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6f8;margin:0;padding:25px;color:#263746}
+main{max-width:430px;margin:30px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h1{text-align:center;color:#176b65}
+p{text-align:center;line-height:1.5}
+nav{display:flex;gap:8px;margin:20px 0}
+button{background:#176b65;color:white;border:0;padding:12px;border-radius:7px;cursor:pointer}
+nav button{flex:1}
+input{box-sizing:border-box;width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd5d9;border-radius:7px}
+.submit{width:100%;font-size:16px}
+label{font-size:14px;font-weight:bold}
+.hidden{display:none}
+#message{text-align:center;margin-top:18px;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-
-<header>
-  <a href="index.html">RareLingo Lab</a>
-</header>
-
 <main>
-  <h1>Espace membres</h1>
-  <p class="intro">
-    Rejoignez notre communauté pour apprendre,
-    contribuer et participer à la préservation
-    des langues à faibles ressources.
-  </p>
+<h1>RareLingo Lab</h1>
+<p>Espace membres<br>Apprendre, contribuer et préserver les langues rares.</p>
 
-  <section class="panel">
-    <div class="tabs">
-      <button class="active" id="loginTab" type="button"
-        onclick="showForm('login')">Connexion</button>
-      <button id="registerTab" type="button"
-        onclick="showForm('register')">Inscription</button>
-    </div>
+<nav>
+<button type="button" onclick="show('login')">Connexion</button>
+<button type="button" onclick="show('register')">Inscription</button>
+</nav>
 
-    <form id="loginForm">
-      <label for="loginEmail">Adresse e-mail</label>
-      <input id="loginEmail" type="email"
-        placeholder="votre@email.com" autocomplete="email">
+<form id="login">
+<label>Adresse e-mail</label>
+<input id="loginEmail" type="email" required placeholder="votre@email.com">
+<label>Mot de passe</label>
+<input id="loginPassword" type="password" required placeholder="Votre mot de passe">
+<button class="submit" type="submit">Se connecter</button>
+</form>
 
-      <label for="loginPassword">Mot de passe</label>
-      <input id="loginPassword" type="password"
-        placeholder="Votre mot de passe"
-        autocomplete="current-password">
+<form id="register" class="hidden">
+<label>Nom d'affichage</label>
+<input id="displayName" required placeholder="Votre nom">
+<label>Adresse e-mail</label>
+<input id="registerEmail" type="email" required placeholder="votre@email.com">
+<label>Mot de passe (8 caractères minimum)</label>
+<input id="registerPassword" type="password" minlength="8" required>
+<label>Confirmer le mot de passe</label>
+<input id="confirmPassword" type="password" minlength="8" required>
+<button class="submit" type="submit">Créer mon compte</button>
+</form>
 
-      <button class="submit" type="button" disabled>
-        Connexion bientôt disponible
-      </button>
-    </form>
-
-    <form id="registerForm" class="hidden">
-      <label for="displayName">Nom affiché</label>
-      <input id="displayName" type="text"
-        placeholder="Votre nom" autocomplete="name">
-
-      <label for="registerEmail">Adresse e-mail</label>
-      <input id="registerEmail" type="email"
-        placeholder="votre@email.com" autocomplete="email">
-
-      <label for="registerPassword">Mot de passe</label>
-      <input id="registerPassword" type="password"
-        placeholder="Choisissez un mot de passe"
-        autocomplete="new-password">
-
-      <label for="confirmPassword">Confirmer le mot de passe</label>
-      <input id="confirmPassword" type="password"
-        placeholder="Répétez le mot de passe"
-        autocomplete="new-password">
-
-      <button class="submit" type="button" disabled>
-        Inscription bientôt disponible
-      </button>
-    </form>
-
-    <div class="notice">
-      <strong>Information :</strong>
-      L'espace membres est en préparation.
-      La connexion et la création de comptes seront
-      activées après la mise en place du service
-      d'authentification sécurisé.
-    </div>
-  </section>
+<div id="message" role="status"></div>
 </main>
 
-<footer>
-  RareLingo Lab – Apprendre, contribuer, préserver.
-  <br>Notre première langue : Taqbaylit (Kabyle).
-</footer>
-
 <script>
-  function showForm(type) {
-    const login = type === 'login';
+const API="https://rarelingo-lab-auth.hafidkhermous.workers.dev";
 
-    document.getElementById('loginForm').classList.toggle('hidden', !login);
-    document.getElementById('registerForm').classList.toggle('hidden', login);
+function show(page){
+document.getElementById("login").classList.toggle("hidden",page!=="login");
+document.getElementById("register").classList.toggle("hidden",page!=="register");
+document.getElementById("message").textContent="";
+}
 
-    document.getElementById('loginTab').classList.toggle('active', login);
-    document.getElementById('registerTab').classList.toggle('active', !login);
-  }
+async function request(path,data){
+const response=await fetch(API+path,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+if(!response.ok) throw new Error(result.error||"Une erreur est survenue.");
+return result;
+}
+
+document.getElementById("register").addEventListener("submit",async e=>{
+e.preventDefault();
+const password=document.getElementById("registerPassword").value;
+if(password!==document.getElementById("confirmPassword").value){
+document.getElementById("message").textContent="Les mots de passe ne correspondent pas.";
+return;
+}
+const message=document.getElementById("message");
+message.textContent="Création du compte...";
+try{
+const result=await request("/auth/register",{
+display_name:document.getElementById("displayName").value,
+email:document.getElementById("registerEmail").value,
+password
+});
+if(result.token) sessionStorage.setItem("rarelingo_token",result.token);
+message.textContent="Compte créé avec succès.";
+}catch(err){message.textContent=err.message;}
+});
+
+document.getElementById("login").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=document.getElementById("message");
+message.textContent="Connexion...";
+try{
+const result=await request("/auth/login",{
+email:document.getElementById("loginEmail").value,
+password:document.getElementById("loginPassword").value
+});
+if(result.token) sessionStorage.setItem("rarelingo_token",result.token);
+message.textContent="Connexion réussie.";
+}catch(err){message.textContent=err.message;}
+});
 </script>
-
 </body>
 </html>
