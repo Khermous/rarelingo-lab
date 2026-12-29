@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,7 +33,7 @@ a{color:#176b65}
 </main>
 <script>
 const API="https://rarelingo-lab-auth.hafidkhermous.workers.dev";
-const token=sessionStorage.getItem("rarelingo_token");
+const token=localStorage.getItem("rarelingo_token");
 const status=document.getElementById("status");
 const profile=document.getElementById("profile");
 
@@ -63,7 +64,7 @@ method:"POST",
 headers:{"Authorization":"Bearer "+token}
 });
 }catch(e){}
-sessionStorage.removeItem("rarelingo_token");
+localStorage.removeItem("rarelingo_token");
 location.href="accounts.html";
 });
 
