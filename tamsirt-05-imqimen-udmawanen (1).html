@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Tamsirt 05 – Imqimen udmawanen</title>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#2a9d8f;--gold:#e9c46a;--paper:#f5f7fa;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#102a43,#176b87);color:white;padding:26px 18px 22px}
+.wrap{max-width:980px;margin:auto}header .eyebrow{color:#b9e4e5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.15;margin:8px 0}header p{margin:8px 0 0;color:#e6f4f1}
+nav{display:flex;gap:8px;overflow:auto;padding:12px max(14px,calc((100vw - 980px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--navy);border-radius:999px;padding:9px 13px;font-weight:650;cursor:pointer}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{max-width:980px;margin:22px auto;padding:0 14px 50px}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #102a430a}
+h2{color:var(--navy);margin:0 0 10px;font-size:1.35rem}h3{color:var(--blue);margin:18px 0 8px;font-size:1.05rem}
+.lead{font-size:1.06rem;color:#334e68}
+.note{background:#eef8f7;border-left:4px solid var(--teal);padding:12px 14px;border-radius:8px;margin:14px 0}
+.warn{background:#fff8e7;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#eaf2f8;color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{background:#eaf2f8;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:700}
+.example{border:1px dashed #9fb3c8;border-radius:12px;padding:12px;margin:9px 0;background:#fbfdff}
+.small{font-size:.9rem;color:var(--muted)}
+.quizq{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.answers{display:grid;gap:8px;margin-top:10px}.answers button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;text-align:left;font:inherit;cursor:pointer}
+.answers button:hover{border-color:var(--blue);background:#f1f8fb}.answers button.correct{background:#e6f6ef;border-color:#58a77c}.answers button.wrong{background:#fff0ed;border-color:#d97757}
+.feedback{font-weight:700;margin-top:9px;min-height:1.4em}
+.action{background:var(--navy);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">RareLingo Lab · Grammaire kabyle</div><h1>Tamsirt 05<br>Imqimen udmawanen</h1><p>Les pronoms personnels · Taqbaylit</p></div></header>
+<nav aria-label="Navigation de la leçon">
+<button class="active" data-tab="intro">Tazwara</button>
+<button data-tab="indep">Ilelliyen</button>
+<button data-tab="nom">Iwṣilen n yisem</button>
+<button data-tab="cod">Imqimen usriden</button>
+<button data-tab="coi">Imqimen irusriden</button>
+<button data-tab="prep">Iseɣwan</button>
+<button data-tab="quiz">Quiz</button>
+</nav>
+<main>
+<section id="intro" class="panel active">
+<div class="card"><h2>Asentel n tɣuri</h2><p class="lead">Imqimen udmawanen bḍan ɣef sin yeḥricen: <strong>imqimen udmawanen ilelliyen</strong> d <strong>yimqimen udmawanen iwṣilen</strong>.</p>
+<div class="two"><div class="example"><h3>1. Imqimen ilelliyen</h3><p>D imqimen i nezmer ad ten-id-nessiwel iman-nsen, war ma qqnen ɣer wawal-nniḍen.</p></div><div class="example"><h3>2. Imqimen iwṣilen</h3><p>D imqimen i yettwasenṭaqen neɣ i yettwarun d yisem, d umyag, d umqim n tenzeɣt neɣ deg usatal n tefyirt.</p></div></div>
+<div class="note"><strong>Iswi n tɣuri:</strong> ad yissin unelmad amek ara yefren amqim iwulmen, ad yefhem anida i yettili deg tefyirt, yerna ad yesseqdec talɣiwin-a deg yisefra n tira d ummeslay.</div></div>
+<div class="card"><h2>Amek ara tesqedceḍ asnas-a?</h2><ol><li>Err ɣer yal aḥric.</li><li>ɣer tafelwit neɣ amedya.</li><li>Ɛreḍ iman-ik deg uḥric n quiz.</li><li>Wali tiririt-ik d umḍan n yisallen i tesɛiḍ.</li></ol></div>
+</section>
+
+<section id="indep" class="panel">
+<div class="card"><h2>Imqimen udmawanen ilelliyen</h2><p>Amqim udmawan d awal i d-yemmalen win neɣ tin i d-nettmeslay. Imqimen ilelliyen zemren ad beddlen ilmend n wudem d umḍan.</p>
+<h3>Udem amezwaru — win i d-yettmeslay</h3><div class="pills"><span class="pill">Nekk</span><span class="pill">Nekkni</span><span class="pill">Nekkenti</span></div>
+<h3>Udem wis sin — win i nettmeslay ɣur-s</h3><div class="pills"><span class="pill">Kečč</span><span class="pill">Kemm</span><span class="pill">Kunwi</span><span class="pill">Kunemti</span></div>
+<h3>Udem wis kraḍ — win ɣef i nettmeslay</h3><div class="pills"><span class="pill">Netta</span><span class="pill">Nettat</span><span class="pill">Nutni</span><span class="pill">Nutenti</span></div>
+<table><thead><tr><th>Udem</th><th>Talɣiwin</th><th>Anamek amatu</th></tr></thead><tbody>
+<tr><td>Amezwaru</td><td>Nekk</td><td>Asmi nettmeslay ɣef yiman-nneɣ (asuf)</td></tr>
+<tr><td>Amezwaru</td><td>Nekkni / Nekkenti</td><td>Asmi nettmeslay ɣef yiman-nneɣ (asget)</td></tr>
+<tr><td>Wis sin</td><td>Kečč / Kemm</td><td>Asuf</td></tr><tr><td>Wis sin</td><td>Kunwi / Kunemti</td><td>Asget</td></tr>
+<tr><td>Wis kraḍ</td><td>Netta / Nettat</td><td>Asuf</td></tr><tr><td>Wis kraḍ</td><td>Nutni / Nutenti</td><td>Asget</td></tr>
+</tbody></table>
+<div class="note">Talɣiwin-a d tid i d-yettwabedren deg usentel. Deg usnas-a, ad nerr lwelha ɣer wudem, amḍan d umalay/unti.</div>
+</div>
+</section>
+
+<section id="nom" class="panel">
+<div class="card"><h2>Imqimen iwṣilen ɣer yismawen</h2><p>Mi ara yeqqen umqim ɣer yisem, yezmer ad yemmel ayla: win iɣer yeɛna yisem neɣ anwa i d-yettwabedren deg tefyirt.</p>
+<div class="example"><strong>Amḍan n tɣuri:</strong> amqim yettwasenṭaqen d yisem, ur yettili ara d awal ilelli iman-is.</div>
+<h3>Ismawen n twacult</h3><p>Deg yismawen n twacult, talɣa n umqim yezmer ad temgarad ɣef yismawen imagnuten. Ilaq ad neḍfer tafelwit n usentel i wakken ad nesseqdec talɣa i ilaqen.</p>
+<div class="warn"><strong>Asenqed n talɣiwin:</strong> amḍan n suffixes d yimedya ussid ur d-yettwaseknen ara deg usnas-a. Ur tt-id-nesnulfu ara: ilaq ad tettwasenqed teflwit n tazwara send aselmed.</div></div>
+</section>
+
+<section id="cod" class="panel">
+<div class="card"><h2>Imqimen usriden — COD</h2><p>Imqim usrid yettwasemras i umdan neɣ i tɣawsa i yeṭṭfen umyag s srid, war tenzeɣt i yellan gar-asen.</p>
+<div class="example"><strong>Amek ara t-tfehmeḍ?</strong><br>Steqsi iman-ik: « Anwa / acu i yettwaḥerzen neɣ i yettwaḍefren s srid ɣer umyag ? »</div>
+<h3>Talɣiwin n yimqimen</h3><p>Asentel yettmeslay ɣef yimqimen usriden i yeqqnen ɣer umyag. Talɣiwin d yimedya ilaq ad ttwasenqden s teflwit taɣbalut send useqdec n quiz.</p>
+<div class="warn">Iwakken ur nerr ara talɣa n teqbaylit s wudem ur nelli d tidet, asnas-a ur yessekcam ara suffixes neɣ imedyaten ur nettwaseknen ara.</div></div>
+</section>
+
+<section id="coi" class="panel">
+<div class="card"><h2>Imqimen irusriden — COI</h2><p>Imqim arusrid yemmal-d win i yettwaxedmen tigawt i-s neɣ ɣur-s, s tenzeɣt neɣ s umyag am wakken i d-yettwasegza deg usentel.</p>
+<div class="example"><strong>Amek ara t-tfehmeḍ?</strong><br>Steqsi iman-ik: « I win / i wacu i tella tigawt ? »</div>
+<h3>Amqim arusrid d umqim usrid</h3><p>Ma llan sin yimqimen deg yiwet n tefyirt, asenṭeq-nsen yettwasemres s umizzwer i d-yettwabedren deg tɣuri: amqim arusrid yezwar amqim usrid.</p>
+<div class="note">Amezruy n umizzwer: <strong>COI → COD</strong>. Ilaq ad tettwasenqed talɣa n yal amqim d umedya n tefyirt.</div></div>
+</section>
+
+<section id="prep" class="panel">
+<div class="card"><h2>Imqimen iwṣilen ɣer yiseɣwan</h2><p>Imqimen zemren ad qqnen ɣer yiseɣwan. Talɣa-nsen tettbeddil ilmend n tewsit n tenzeɣt.</p>
+<h3>Ayɣer ilaq ad nḥader?</h3><ul><li>Ma d tenzeɣt i d-yettwabedren deg tɣuri.</li><li>Ma tettawi-d yiwet n talɣa neɣ ugar.</li><li>Amek i yettwaru umqim mi ara yeqqen ɣer-s.</li></ul>
+<div class="warn">Tafelwit n tenzeɣt d yimedya-s ilaq ad ttwasenqden ɣer uḍris aɣbalu. Asnas-a yebna ɣef uselmed n tɣawsiwin, maca ur d-yettak ara talɣiwin ur nettwaseknen ara.</div>
+</div>
+<div class="card"><h2>Amqim d umedya</h2><p>Deg tɣuri, amedya yettwasemras i ussegzi n tɣawsa. Ur ilaq ara ad nekkes amedya seg usatal-is.</p><p class="small">Tanmirt ɣef uselmed-nwen.</p></div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="card"><h2>Quiz amatu</h2><p>Fren tiririt i ilaqen. Tzemreḍ ad tɛiwdeḍ armud.</p><div id="quizbox"></div><div class="feedback" id="score" aria-live="polite"></div><button class="action" id="restart">Ales armud</button></div>
+</section>
+</main>
+<footer>RareLingo Lab · Tamsirt 05 · Imqimen udmawanen</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')], panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));
+const questions=[
+{q:"Anwa i d amqim amezwaru, asuf ?",a:["Nekk","Kečč","Netta"],c:0,e:"Nekk d amqim n wudem amezwaru, asuf."},
+{q:"Anwa i d amqim wis sin, unti, asuf ?",a:["Kečč","Kemm","Nettat"],c:1,e:"Kemm d talɣa n wudem wis sin, unti, asuf."},
+{q:"Anwa i d amqim wis kraḍ, amalay, asuf ?",a:["Netta","Nettat","Nekk"],c:0,e:"Netta d talɣa n wudem wis kraḍ, amalay, asuf."},
+{q:"Anwa i d amqim n wudem amezwaru, asget ?",a:["Kunwi","Nekkni","Nutni"],c:1,e:"Nekkni d talɣa n wudem amezwaru, asget."},
+{q:"Anwa i d amqim n wudem wis sin, asget ?",a:["Kunwi","Nekkenti","Nutenti"],c:0,e:"Kunwi d yiwet seg talɣiwin n wudem wis sin, asget."},
+{q:"Anwa i d amqim n wudem wis kraḍ, unti, asuf ?",a:["Netta","Nettat","Kemm"],c:1,e:"Nettat d talɣa n wudem wis kraḍ, unti, asuf."},
+{q:"Imqimen udmawanen bḍan ɣef ?",a:["Sin yeḥricen","Kraḍ yeḥricen","Yiwen n uḥric"],c:0,e:"Bḍan ɣef ilelliyen d iwṣilen."},
+{q:"Amqim usrid d acu i yemmal ?",a:["Win i yettwaḍefren s srid ɣer umyag","Amḍiq","Tazwara n tefyirt"],c:0,e:"COD yemmal win neɣ acu i yeṭṭfen umyag s srid."},
+{q:"Ma llan COI d COD deg yiwet n tefyirt, anwa i yezwar ?",a:["COD","COI","Anamek ur yettbeddil ara"],c:1,e:"Deg usentel, COI yezwar COD."},
+{q:"Imqimen iwṣilen ɣer yiseɣwan zemren ad beddlen ilmend n ?",a:["Tawsit n tenzeɣt","Aseggas","Aɣerbaz"],c:0,e:"Talɣa tettbeddil ilmend n tewsit n tenzeɣt."}
+];
+let index=0,points=0,locked=false;
+function render(){const q=questions[index],box=document.getElementById('quizbox');locked=false;box.innerHTML=`<div class="small">Asteqsi ${index+1} / ${questions.length}</div><div class="quizq"><strong>${q.q}</strong><div class="answers">${q.a.map((a,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div class="feedback" id="fb"></div><button class="action" id="next" style="display:none;margin-top:10px">${index===questions.length-1?'Voir le résultat':'Asteqsi uḍfir'}</button></div>`;box.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>{if(locked)return;locked=true;let ok=+b.dataset.i===q.c;if(ok)points++;box.querySelectorAll('.answers button').forEach((x,i)=>{if(i===q.c)x.classList.add('correct');else if(i===+b.dataset.i)x.classList.add('wrong');});document.getElementById('fb').textContent=(ok?'Igerrez! ':'Mačči d nettat. ')+q.e;document.getElementById('next').style.display='inline-block';}));document.getElementById('next').addEventListener('click',()=>{if(index<questions.length-1){index++;render()}else{box.innerHTML=`<h3>Taggara n wurar</h3><p>Teǧǧiḍ ${points} ɣef ${questions.length}.</p>`;document.getElementById('score').textContent=points>=8?'Igerrez aṭas!': 'Ales tɣuri sakin ales armud.';}});}
+document.getElementById('restart').addEventListener('click',()=>{index=0;points=0;document.getElementById('score').textContent='';render();});render();
+</script>
+</body></html>
