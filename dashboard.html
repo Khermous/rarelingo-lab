@@ -1,36 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tableau de bord - RareLingo Lab</title>
+<title>Espace membre - RareLingo Lab</title>
 <style>
-body{font-family:Arial;background:#f3f6f8;color:#263746;margin:0;padding:20px}
-main{max-width:600px;margin:35px auto;background:white;padding:25px;border-radius:14px}
-h1{color:#176b65}
-.card{background:#f0f7f6;padding:18px;border-radius:10px;margin:15px 0}
-button{background:#176b65;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
-a{color:#176b65}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f6f7;color:#263746;margin:0;padding:20px}
+main{max-width:850px;margin:25px auto}
+header{background:#176b65;color:white;padding:25px;border-radius:14px}
+h1{margin:0 0 10px}
+.panel{background:white;padding:20px;border-radius:12px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#eef7f5;padding:18px;border-radius:10px}
+.card h3{margin-top:0;color:#176b65}
+a,button{display:inline-block;background:#176b65;color:white;text-decoration:none;border:0;padding:11px 15px;border-radius:7px;cursor:pointer;font-size:14px}
+.secondary{background:#536777}
+small{color:#536777}
 </style>
 </head>
 <body>
 <main>
+<header>
 <h1>RareLingo Lab</h1>
+<p>Apprendre, contribuer et préserver la langue kabyle.</p>
+</header>
+
+<section class="panel">
 <h2>Tableau de bord membre</h2>
-<div class="card">
-<h3>Bienvenue dans votre espace membre</h3>
 <p id="status">Vérification de votre session...</p>
 <p id="profile"></p>
-</div>
+</section>
+
+<section class="panel">
+<h2>Mon espace d'apprentissage</h2>
+<div class="grid">
 <div class="card">
-<h3>Communauté Taqbaylit</h3>
-<p>Participez à l'apprentissage, à la traduction et à la préservation de la langue kabyle.</p>
-<p>Les contributions seront accessibles dans une prochaine étape.</p>
+<h3>Leçons de kabyle</h3>
+<p>Accédez aux cours et aux leçons de grammaire.</p>
+<a href="tamsirt-05.html">Ouvrir les leçons</a>
 </div>
-<button id="logout">Se déconnecter</button>
-<p><a href="index.html">Retour à l'accueil</a></p>
+
+<div class="card">
+<h3>Contributions</h3>
+<p>Proposez des mots, phrases et traductions en kabyle.</p>
+<a href="contributions.html">Contribuer</a>
+</div>
+
+<div class="card">
+<h3>Jeux éducatifs</h3>
+<p>Des activités interactives pour apprendre en s'amusant.</p>
+<small>Prochainement disponible</small>
+</div>
+
+<div class="card">
+<h3>Validation linguistique</h3>
+<p>Participez à l'amélioration et à la vérification des contenus.</p>
+<small>Prochainement disponible</small>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Communauté Taqbaylit</h2>
+<p>Ensemble, contribuons à l'apprentissage, à la documentation et à la préservation de la langue kabyle.</p>
+</section>
+
+<section class="panel">
+<button id="logout" class="secondary">Se déconnecter</button>
+<a href="index.html">Retour à l'accueil</a>
+</section>
 </main>
+
 <script>
 const API="https://rarelingo-lab-auth.hafidkhermous.workers.dev";
 const token=localStorage.getItem("rarelingo_token");
@@ -39,7 +80,7 @@ const profile=document.getElementById("profile");
 
 async function checkSession(){
 if(!token){
-status.textContent="Aucune session active. Veuillez vous connecter.";
+status.textContent="Aucune session active. Connectez-vous.";
 return;
 }
 try{
